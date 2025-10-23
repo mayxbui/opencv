@@ -1,11 +1,17 @@
 import cv2
+import random
 
 img = cv2.imread('assets/marcus.png', 1)
 
-img = cv2.resize(img, (0,0), fx=2, fy=2)
-img = cv2.rotate(img, cv2.ROTATE_90_CLOCKWISE)
+# print(type(img)) # <class 'numpy.ndarray'>
+# print(img.shape) # (250, 250, 3) = return (height/row, width/col, channels/pixel)
+# in opencv , it's BGR (blue, green, red)
+# print(img[124][125]) #[ 39  72 143]
 
-cv2.imwrite('new-img.png', img)
+# for i in range(125):
+#     for j in range(img.shape[1]):
+#         img[i][j] = [random.randint(0,255), random.randint(0,255), random.randint(0,255)]
+
 
 if img is None:
     print("NONE")
