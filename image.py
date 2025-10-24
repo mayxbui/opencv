@@ -7,21 +7,22 @@ capture = cv2.VideoCapture(0)
 
 while True:
     ret, frame = capture.read()
-        # .read() return the image itself (numPy array), frame
-    
     width=int(capture.get(3))
     height=int(capture.get(4))
     
-    image = np.zeros(frame.shape, np.uint8)
-    smaller_frame = cv2.resize(frame,(0,0), fx=0.5, fy=0.5)
-    image[:height//2, :width//2] = smaller_frame
-    image[height//2:, :width//2] = cv2.rotate(smaller_frame, cv2.ROTATE_180)
-    image[:height//2, width//2:] = smaller_frame
-    image[height//2:, width//2:] = cv2.rotate(smaller_frame, cv2.ROTATE_180)
+    img = cv2.line(frame, (0,0), (width,height), (196,184,238), 5)
+        # line(source img, start pos, end pos, color, line thickness)
 
-    cv2.imshow('frame', image) # title, var
-    
-    
+    img = cv2.line(img,(0,height),(width, 0), (196,184,238),5)
+    img = cv2.rectangle(img,(100,100),(200,200), (61,226,255),-1)
+        # rectangle/circle(src, center pos, rad, color, thickness)
+        # thickness = -1 meaning filled rec
+    img = cv2.circle(img, (300,300), 60, (50,50,255), 8)
+    font = cv2.FONT_HERSHEY_COMPLEX_SMALL
+    img = cv2.putText(img, 'May is great!',(20,height-10),font,1.5,(0,0,0),5,cv2.LINE_AA )
+
+
+    cv2.imshow('frame', frame) # title, var
     
     if cv2.waitKey(1) == ord('q'): # waitKey(1 milisecond)
         break
