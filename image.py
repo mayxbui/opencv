@@ -1,24 +1,30 @@
+import numpy as np
 import cv2
-import random
 
-img = cv2.imread('assets/marcus.png', 1)
+capture = cv2.VideoCapture(0)
+    # number of webcam (0: 1 cam, 1: 2 cams,...)
+    # or a video file ('filename')
 
-print(type(img)) # <class 'numpy.ndarray'>
-print(img.shape) # (250, 250, 3) = return (height/row, width/col, channels/pixel)
-# in opencv , it's BGR (blue, green, red)
-print(img[124][125]) #[ 39  72 143]
+while True:
+    ret, frame = capture.read()
+        # .read() return the image itself (numPy array), frame
+    
+    width=int(capture.get(3))
+    height=int(capture.get(4))
+    
+    image = np.zeros(frame.shape, np.uint8)
+    smaller_frame = cv2.resize(frame,(0,0), fx=0.5, fy=0.5)
+    image[:height//2, :width//2] = smaller_frame
+    image[height//2:, :width//2] = cv2.rotate(smaller_frame, cv2.ROTATE_180)
+    image[:height//2, width//2:] = smaller_frame
+    image[height//2:, width//2:] = cv2.rotate(smaller_frame, cv2.ROTATE_180)
 
-for i in range(125):
-    for j in range(img.shape[1]):
-        img[i][j] = [random.randint(0,255), random.randint(0,255), random.randint(0,255)]
+    cv2.imshow('frame', image) # title, var
+    
+    
+    
+    if cv2.waitKey(1) == ord('q'): # waitKey(1 milisecond)
+        break
 
-# copy a part of img and paste to somewhere else
-tag = img[25:45, 130:150]
-img[100:120, 100:120] = tag
-
-if img is None:
-    print("NONE")
-else:
-    cv2.imshow('Image', img) # imShow(alt,src)
-    cv2.waitKey(0) # in seconds. 0: wait inifinite until key pressed. (1,2,...) wait that amount of seconds, if not, skip
-    cv2.destroyAllWindows()
+capture.release()
+cv2.destroyAllWindows()
